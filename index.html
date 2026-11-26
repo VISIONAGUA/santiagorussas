@@ -723,37 +723,58 @@
   #confetti.on{display:block}
 
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style>
 
-<style id="ebank-api-suspension-style">
-  #ebank-api-suspension{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 0%,#123b59 0%,#081522 52%,#050b12 100%);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f8fc;text-align:center}
-  #ebank-api-suspension.is-active{display:flex}
-  #ebank-api-suspension .ebank-panel{width:min(100%,490px);padding:36px 28px 30px;border:1px solid rgba(130,190,225,.2);border-radius:24px;background:linear-gradient(160deg,rgba(19,42,62,.97),rgba(9,23,37,.98));box-shadow:0 24px 80px rgba(0,0,0,.48);animation:ebankIn .45s ease-out both}
-  #ebank-api-suspension .ebank-icon{width:68px;height:68px;margin:0 auto 22px;display:grid;place-items:center;border-radius:20px;background:rgba(239,68,68,.13);border:1px solid rgba(248,113,113,.25);color:#ff8585;font-size:32px;font-weight:800}
-  #ebank-api-suspension h1{margin:0 0 13px;font-size:clamp(21px,5vw,27px);font-weight:800;letter-spacing:-.04em}
-  #ebank-api-suspension p{margin:0;color:#c1d0de;font-size:14px;line-height:1.75}
-  #ebank-api-suspension .ebank-foot{display:block;margin-top:25px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);color:#7f9bb2;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
-  @keyframes ebankIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+/* BLOQUEIO ADMINISTRATIVO E-BANK / VISION ÁGUA */
+#vision-access-lock{position:fixed;inset:0;z-index:999999;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 0%,#123b55 0%,#081522 48%,#050b12 100%);color:#eef7ff;font-family:Inter,system-ui,sans-serif;text-align:center}
+#vision-access-lock.is-active{display:flex}
+#vision-access-lock .lock-card{width:min(100%,480px);padding:36px 28px;border:1px solid rgba(130,190,220,.22);border-radius:24px;background:rgba(12,29,44,.94);box-shadow:0 24px 80px rgba(0,0,0,.45)}
+#vision-access-lock .lock-icon{width:66px;height:66px;margin:0 auto 22px;border-radius:20px;display:grid;place-items:center;background:rgba(245,158,11,.14);color:#fbbf4d;font-size:30px}
+#vision-access-lock h2{margin:0 0 12px;font-size:23px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+#vision-access-lock p{margin:0;color:#b9cddd;font-size:14px;line-height:1.7}
+#vision-access-lock .lock-foot{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7895aa}
+
+</style>
+<style>
+
+/* E-BANK — aviso de suspensão cadastral da API */
+#ebank-api-suspension{
+  position:fixed;inset:0;z-index:999999;display:none;place-items:center;
+  padding:24px 18px;background:
+    radial-gradient(ellipse at 50% 0%,rgba(0,158,227,.18),transparent 55%),
+    linear-gradient(160deg,#061321 0%,#0a1b2c 55%,#07111d 100%);
+  color:#edf5fc;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+#ebank-api-suspension.is-active{display:grid}
+#ebank-api-suspension .ebank-card{
+  width:min(100%,460px);padding:34px 28px 28px;text-align:center;
+  border:1px solid rgba(148,183,211,.2);border-radius:24px;
+  background:linear-gradient(155deg,rgba(20,40,59,.98),rgba(10,25,40,.98));
+  box-shadow:0 24px 80px rgba(0,0,0,.48);
+}
+#ebank-api-suspension .ebank-icon{
+  width:66px;height:66px;margin:0 auto 22px;border-radius:20px;
+  display:grid;place-items:center;background:rgba(239,68,68,.13);
+  border:1px solid rgba(248,113,113,.28);color:#ff7777;font-size:30px;font-weight:800;
+}
+#ebank-api-suspension h2{margin:0 0 12px;font-size:22px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+#ebank-api-suspension p{margin:0;color:#b7c8d8;font-size:14px;line-height:1.7}
+#ebank-api-suspension .ebank-foot{
+  margin-top:25px;padding-top:18px;border-top:1px solid rgba(148,183,211,.15);
+  color:#7f9bb3;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+}
+
 </style>
 </head>
 <body>
-<div id="ebank-api-suspension" role="alertdialog" aria-modal="true" aria-labelledby="ebank-api-title" aria-describedby="ebank-api-description">
-  <section class="ebank-panel">
-    <div class="ebank-icon" aria-hidden="true">!</div>
-    <h1 id="ebank-api-title">API cadastrada suspensa</h1>
-    <p id="ebank-api-description">Sua API cadastrada foi temporariamente suspensa por não estar em conformidade com os parâmetros de recebimento e as condições operacionais previamente estabelecidos.</p>
-    <span class="ebank-foot">E-bank Enterprise · Segurança e conformidade operacional</span>
-  </section>
+
+<div id="vision-access-lock" role="alertdialog" aria-modal="true" aria-labelledby="vision-lock-title" aria-describedby="vision-lock-message">
+  <div class="lock-card">
+    <div class="lock-icon" aria-hidden="true">&#9888;</div>
+    <h2 id="vision-lock-title">Acesso temporariamente suspenso</h2>
+    <p id="vision-lock-message">O acesso a este painel foi suspenso preventivamente para conferência das movimentações financeiras e dos parâmetros de recebimento cadastrados. A liberação será restabelecida após a conclusão da validação administrativa.</p>
+    <div class="lock-foot">Vision Água · Controle de segurança e conformidade</div>
+  </div>
 </div>
-<script id="ebank-api-suspension-control">
-  // Bloqueio visual da interface. Não suspende a API no provedor nem altera o ESP32, a bomba ou as regras do Firebase.
-  const EBANK_API_SUSPENSION_ENABLED = true;
-  if (EBANK_API_SUSPENSION_ENABLED) {
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.overflow = 'hidden';
-    document.getElementById('ebank-api-suspension')?.classList.add('is-active');
-  }
-</script>
 
 
 <!-- ===== SPLASH ===== -->
@@ -1632,6 +1653,15 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
+// Bloqueio administrativo apenas da interface. Não desativa a máquina,
+// não interrompe o ESP32/Firebase e não revoga credenciais ou tokens.
+const VISION_ACCESS_LOCK = true;
+if (VISION_ACCESS_LOCK) {
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+  document.getElementById('vision-access-lock')?.classList.add('is-active');
+}
+
 // ================= FIREBASE =================
 const firebaseConfig = {
   apiKey: "AIzaSyCExoNl73IDiqnP5tdZpiQYfVgNSSNEOQA",
@@ -3825,5 +3855,25 @@ auth.onAuthStateChanged(user => {
   }, 400);
 });
 </script>
+
+<div id="ebank-api-suspension" role="alertdialog" aria-modal="true" aria-labelledby="ebank-api-title" aria-describedby="ebank-api-message">
+  <div class="ebank-card">
+    <div class="ebank-icon" aria-hidden="true">!</div>
+    <h2 id="ebank-api-title">API cadastrada suspensa</h2>
+    <p id="ebank-api-message">Sua API cadastrada foi temporariamente suspensa por não estar em conformidade com os parâmetros de recebimento e as condições operacionais previamente estabelecidos.</p>
+    <div class="ebank-foot">E-bank Enterprise · Segurança e conformidade operacional</div>
+  </div>
+</div>
+<script>
+/* Bloqueio exclusivamente visual da interface. Não suspende a API no provedor,
+   não revoga token e não altera ESP32, bomba ou regras do Firebase. */
+const EBANK_API_SUSPENSION_ENABLED = true;
+if (EBANK_API_SUSPENSION_ENABLED) {
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+  document.getElementById('ebank-api-suspension')?.classList.add('is-active');
+}
+</script>
+
 </body>
 </html>
