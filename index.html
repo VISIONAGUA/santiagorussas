@@ -8,12 +8,12 @@ painel-bomba-santiago.html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#009ee3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080f18" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bomba Santiago">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Bomba Santiago · Painel</title>
+<title>E-bank · Bomba Santiago</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -40,22 +40,6 @@ painel-bomba-santiago.html
     --sh-brand:0 10px 30px rgba(0,120,175,.32);
     --side:272px; --tabbar:68px;
     --ease:cubic-bezier(.32,.72,0,1);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --brand-50:rgba(0,158,227,.16);
-      --pos-bg:rgba(0,168,98,.16); --pos-ink:#4ade9b;
-      --warn-bg:rgba(245,158,11,.16); --warn-ink:#fbbf4d;
-      --neg-bg:rgba(239,68,68,.16); --neg-ink:#ff8b8b;
-      --attn-bg:rgba(245,158,11,.14); --attn-ink:#fcc35c;
-      --bg:#080f18; --surface:#0f1c2a; --surface-2:#142434; --surface-3:#1a2d40;
-      --ink:#e9f1f9; --ink-2:#a3b6c9; --ink-3:#74889c; --line:#1d3145;
-      --side-bg:#0a1725;
-      --sh-1:0 1px 2px rgba(0,0,0,.4);
-      --sh-2:0 2px 8px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.35);
-      --sh-3:0 16px 40px rgba(0,0,0,.55);
-      --sh-brand:0 10px 30px rgba(0,0,0,.45);
-    }
   }
 
   *{box-sizing:border-box}
@@ -131,7 +115,6 @@ painel-bomba-santiago.html
   .icon-btn:hover{background:var(--surface-2)}
   .icon-btn:active{transform:scale(.93)}
   .link{border:0;background:none;color:var(--brand-700);font-weight:650;font-size:13.5px;cursor:pointer;padding:5px 0}
-  @media (prefers-color-scheme: dark){ .link{color:#5cc6f5} }
 
   /* ---------- estrutura ---------- */
   .sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);max-width:86vw;background:var(--side-bg);color:var(--side-ink);
@@ -267,7 +250,6 @@ painel-bomba-santiago.html
   .badge.error{background:var(--neg-bg);color:var(--neg-ink)}
   .badge.primary{background:var(--brand-50);color:var(--brand-700)}
   .badge.attn{background:var(--attn-bg);color:var(--attn-ink)}
-  @media (prefers-color-scheme: dark){ .badge.primary{color:#5cc6f5} }
 
   /* ---------- listas ---------- */
   .list{list-style:none;margin:0;padding:0}
@@ -471,18 +453,162 @@ painel-bomba-santiago.html
 
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* =========================================================
+   E-BANK ENTERPRISE — camada visual premium / responsiva
+   ========================================================= */
+:root{
+  --brand:#087fbd;--brand-600:#076b9f;--brand-700:#07577f;--brand-50:#e8f3f9;
+  --grad-brand:linear-gradient(130deg,#071a2c 0%,#0b3551 55%,#087fbd 100%);
+  --side-bg:#071827;--r-lg:20px;--r-xl:26px;
+  --sh-1:0 2px 8px rgba(8,28,45,.045);
+  --sh-2:0 12px 32px rgba(8,28,45,.09);
+  --sh-3:0 24px 60px rgba(4,18,32,.22);
+}
+body{background:linear-gradient(180deg,#f7f9fc 0%,#f1f5f9 100%);}
+.boot{background:radial-gradient(ellipse at 50% 42%,#153b56 0%,#091d30 48%,#061321 100%);color:#fff}
+.boot-brand{display:flex;align-items:center;flex-direction:column;gap:15px;animation:bootReveal .8s cubic-bezier(.2,.75,.25,1) both}
+.boot-symbol{width:76px;height:76px;border:1px solid rgba(255,255,255,.2);border-radius:24px;display:grid;place-items:center;position:relative;
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.035));box-shadow:0 18px 50px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.2);overflow:hidden}
+.boot-symbol:before{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.22) 50%,transparent 62%);transform:translateX(-100%);animation:bootShine 1.5s .35s ease-in-out infinite}
+.boot-e{font-size:49px;font-weight:800;letter-spacing:-.1em;color:#fff;transform:translateX(-2px);text-shadow:0 3px 16px rgba(0,158,227,.4)}
+.boot-symbol i{position:absolute;width:9px;height:9px;border-radius:50%;background:#65d4ff;right:17px;top:16px;box-shadow:0 0 16px #65d4ff}
+.boot-word{font-size:27px;font-weight:800;letter-spacing:-1.3px;color:#fff}
+.boot-word span{display:block;text-align:center;font-size:9px;letter-spacing:3.5px;color:#9db8ca;font-weight:700;margin-top:2px}
+.boot-line{width:148px;height:2px;background:rgba(255,255,255,.15);border-radius:9px;overflow:hidden;margin-top:5px}
+.boot-line i{display:block;height:100%;width:42%;background:linear-gradient(90deg,#54c8f4,#d9f6ff);border-radius:9px;animation:bootLoad 1.35s ease-in-out infinite}
+.boot-brand p{margin:0;color:#9fb6c8;font-size:11px;letter-spacing:.5px}
+@keyframes bootReveal{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bootShine{to{transform:translateX(100%)}}
+@keyframes bootLoad{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
+.brand-mark{background:linear-gradient(145deg,#0b3551,#087fbd);border:1px solid rgba(255,255,255,.15);box-shadow:0 8px 20px rgba(0,100,150,.22)}
+.brand-sub{font-size:11px;font-weight:500;color:#9eb5c6;letter-spacing:0}
+.login{background:radial-gradient(90% 65% at 50% 0%,rgba(8,127,189,.13),transparent 70%),var(--bg)}
+.login-card{border-radius:25px;padding:34px 28px 30px;box-shadow:0 24px 70px rgba(9,35,55,.12);border-color:rgba(8,40,62,.08)}
+.login-title{letter-spacing:-.8px}
+.sidebar{background:linear-gradient(180deg,#081d2e 0%,#061523 100%);border-right:1px solid rgba(255,255,255,.06)}
+.side-head{height:82px}
+.nav{gap:5px;padding:12px}
+.nav-item{border-radius:12px;padding:13px 14px}
+.nav-item.active{background:linear-gradient(90deg,rgba(8,127,189,.32),rgba(8,127,189,.08));box-shadow:inset 3px 0 #36b9ed}
+.topbar{height:68px;padding:0 18px;background:rgba(250,252,254,.88);border-bottom-color:rgba(15,45,68,.08)}
+.topbar h1{font-size:18px;letter-spacing:-.45px}
+.content{max-width:1440px;padding-top:24px}
+.card{border-color:rgba(15,45,68,.075);box-shadow:0 3px 14px rgba(12,38,58,.035);border-radius:19px;padding:20px}
+.card h2{letter-spacing:-.35px}
+.cash{background:linear-gradient(118deg,#082238 0%,#0b4262 56%,#087fbd 100%);box-shadow:0 15px 34px rgba(4,74,111,.2)}
+.cash::after{right:-35px;top:-120px;width:340px;height:340px;background:radial-gradient(circle,rgba(255,255,255,.17),transparent 66%)}
+.kpi{transition:transform .2s,box-shadow .2s}
+@media(hover:hover){.kpi:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}}
+.kpi-label{letter-spacing:.015em}
+.btn{font-weight:650;letter-spacing:-.1px}
+.btn-primary{background:linear-gradient(135deg,#07577f,#087fbd);box-shadow:0 7px 18px rgba(8,127,189,.2)}
+.btn-success{background:linear-gradient(135deg,#087c58,#12a879);box-shadow:0 7px 18px rgba(0,150,100,.16)}
+.btn-danger{box-shadow:0 7px 18px rgba(220,60,60,.15)}
+.sync-btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer}
+.sync-btn span:first-child{font-size:18px;line-height:1;color:var(--brand)}
+.sync-btn:active span:first-child{transform:rotate(180deg)}
+.quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quick-action{display:flex;align-items:center;gap:12px;min-width:0;padding:13px 14px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--surface);cursor:pointer;transition:transform .16s,border-color .16s,background .16s}
+.quick-action:hover{border-color:rgba(8,127,189,.35);background:var(--brand-50);transform:translateY(-1px)}
+.quick-action>span:nth-child(2){display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.quick-action b{font-size:13px;font-weight:750;color:var(--ink)}
+.quick-action small{font-size:11.5px;color:var(--ink-3);white-space:normal;line-height:1.35}
+.quick-ic{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--brand-50);color:var(--brand-700);font-size:18px;flex:none}
+.quick-arrow{font-size:22px;color:var(--ink-3)}
+.table-wrap{border-radius:12px}
+.chip{transition:all .18s}
+.tabbar{background:rgba(255,255,255,.94);box-shadow:0 -8px 30px rgba(10,35,55,.045)}
+.tab.active{color:#087fbd}
+.tab.active::before{background:#087fbd}
+.sheet-card{box-shadow:0 -12px 50px rgba(4,18,32,.18)}
+.input{border-radius:12px}
+.input:focus{box-shadow:0 0 0 4px rgba(8,127,189,.11)}
+@media(min-width:1024px){
+ .topbar{padding:0 32px}
+ .content{padding:30px 32px 58px}
+ .card{padding:22px}
+}
+@media(max-width:767px){
+ .topbar{height:60px;padding:0 10px;gap:5px}
+ .topbar h1{font-size:15px}
+ .topo-marca{width:31px;height:31px;margin-left:2px}
+ .sync-btn{width:38px;min-width:38px;padding:0;justify-content:center;border-radius:11px}
+ .sync-btn span:last-child{display:none}
+ .content{padding:13px 12px calc(var(--tabbar) + 24px + env(safe-area-inset-bottom))}
+ .card{padding:15px;border-radius:16px}
+ .cash{padding:18px}
+ .cash-grid{gap:13px 10px}
+ .quick-actions{grid-template-columns:1fr;gap:8px}
+ .quick-action{padding:12px}
+ .quick-ic{width:36px;height:36px}
+ .sum-grid{gap:7px}
+ .sum{padding:11px 9px}
+ .sum-v{font-size:clamp(16px,5vw,21px)}
+ .kpis{gap:9px}
+ .kpi{padding:12px}
+ .kpi-value{font-size:clamp(17px,5.4vw,22px)}
+ .card-head{gap:8px}
+}
+@media(max-width:380px){
+ .topbar h1{max-width:112px}
+ .bell{width:36px;height:38px}
+ .content{padding-left:9px;padding-right:9px}
+ .cash-v{font-size:clamp(19px,6vw,24px)}
+ .cash-hoje .cash-v{font-size:clamp(27px,9vw,35px)}
+ .kpi-label{font-size:11px}
+ .kpi-value{font-size:17px}
+ .sum-l{font-size:10px}
+ .sum-v{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .boot-symbol:before,.boot-line i{animation:none!important}
+}
+
+
+/* Hover/focus: contraste explícito para não deixar texto desaparecer */
+.btn-ghost:hover:not(:disabled),.btn-ghost:focus-visible{background:#e8eff5!important;color:#102b40!important;border-color:#c5d5e2!important}
+.btn-primary:hover:not(:disabled),.btn-success:hover:not(:disabled),.btn-danger:hover:not(:disabled),.btn-warn:hover:not(:disabled){color:#fff!important;filter:brightness(1.08) saturate(1.05)}
+.btn-side:hover,.btn-side:focus-visible{background:rgba(73,166,210,.24)!important;color:#fff!important}
+.icon-btn:hover,.icon-btn:focus-visible{background:#e7eef4!important;color:#12324a!important;outline:none}
+.nav-item:hover,.nav-item:focus-visible{background:rgba(72,164,207,.19)!important;color:#fff!important;outline:none}
+.nav-item.active:hover{background:linear-gradient(90deg,rgba(8,127,189,.48),rgba(8,127,189,.22))!important;color:#fff!important}
+.quick-action:hover,.quick-action:focus-visible{background:#e8f3f9!important;border-color:#83bdd9!important;color:#102b40!important;outline:none}
+.quick-action:hover b,.quick-action:focus-visible b{color:#102b40!important}.quick-action:hover small,.quick-action:focus-visible small{color:#496579!important}.quick-action:hover .quick-arrow,.quick-action:focus-visible .quick-arrow{color:#07577f!important}
+.chip:hover:not(.active),.chip:focus-visible{background:#e8f3f9!important;border-color:#78b7d5!important;color:#07577f!important}
+.sheet-item:hover,.sheet-item:focus-visible,.np-item:hover,.log:hover,.tx:hover{background:#eaf1f6!important;color:#102b40!important}
+.link:hover,.link:focus-visible,.admin-text-btn:hover{color:#034c70!important;text-decoration:underline}
+button:focus-visible{outline:3px solid rgba(8,127,189,.38);outline-offset:2px}
+@media(hover:none){.quick-action:hover,.nav-item:hover,.btn-ghost:hover,.icon-btn:hover,.chip:hover{transform:none}}
+/* Central administrativa */
+.admin-analytics{display:grid;gap:14px}.admin-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;padding:2px 2px 4px}.admin-heading h2{font-size:21px;letter-spacing:-.7px;margin-top:3px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.8px;color:#087fbd}
+.range-switch{display:flex;gap:4px;padding:4px;background:#e9eff4;border:1px solid #dce6ee;border-radius:12px}.range-btn{border:0;border-radius:9px;padding:8px 12px;background:transparent;color:#52697b;font-size:12px;font-weight:750;cursor:pointer;transition:background .16s,color .16s,box-shadow .16s}.range-btn:hover:not(.active){background:#dce8f0;color:#12344c}.range-btn.active{background:#fff;color:#07577f;box-shadow:0 2px 7px rgba(12,42,62,.12)}
+.admin-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.admin-stat{position:relative;min-width:0;display:grid;gap:5px;padding:16px;background:linear-gradient(145deg,#fff,#f8fbfd);border:1px solid #e2eaf0;border-radius:16px;box-shadow:0 3px 12px rgba(12,38,58,.035)}.stat-icon{position:absolute;right:13px;top:13px;width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#e8f3f9;color:#087fbd;font-size:16px;font-weight:800}.stat-label{font-size:11px;color:#718496;font-weight:700;text-transform:uppercase;letter-spacing:.45px;padding-right:28px}.admin-stat strong{font-size:clamp(18px,2.1vw,25px);line-height:1.2;letter-spacing:-.7px;color:#102b40;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.admin-stat small{font-size:11px;color:#8192a1;line-height:1.35}
+.admin-charts{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);gap:12px}.admin-chart-card{min-width:0;padding:18px;background:#fff;border:1px solid #e2eaf0;border-radius:17px;box-shadow:0 3px 12px rgba(12,38,58,.035)}.admin-chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}.admin-chart-head h3{font-size:14px;font-weight:800;color:#17364d}.chart-tag{font-size:10px;font-weight:800;letter-spacing:1px;color:#087fbd;background:#e8f3f9;padding:6px 8px;border-radius:7px}
+.revenue-chart{width:100%;min-height:204px;overflow:hidden}.revenue-chart svg{width:100%;height:204px;display:block;overflow:visible}.revenue-chart .axis-label{fill:#8293a1;font-size:10px;font-family:Inter,sans-serif}.revenue-chart .gridline{stroke:#e9eff3;stroke-width:1;stroke-dasharray:3 4}.revenue-chart .line-main{fill:none;stroke:#087fbd;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.revenue-chart .area-main{fill:url(#adminArea)}.revenue-chart .point{fill:#fff;stroke:#087fbd;stroke-width:2.5}
+.status-chart-wrap{display:flex;align-items:center;justify-content:center;gap:20px;min-height:204px}.status-donut{width:154px;height:154px;border-radius:50%;display:grid;place-items:center;flex:none;background:#e9eff4;position:relative}.status-donut:before{content:"";position:absolute;inset:13px;background:#fff;border-radius:50%}.status-donut>div{position:relative;z-index:1;display:grid;text-align:center;gap:2px}.status-donut strong{font-size:25px;line-height:1.1;color:#15364d;font-variant-numeric:tabular-nums}.status-donut span{font-size:10px;color:#8293a1;font-weight:700;text-transform:uppercase;letter-spacing:.6px}.status-legend{display:grid;gap:11px;min-width:100px}.status-legend-item{display:grid;grid-template-columns:9px 1fr auto;align-items:center;gap:7px;font-size:11px;color:#667d8e}.status-legend-item i{width:8px;height:8px;border-radius:3px}.status-legend-item b{color:#17364d;font-size:11px}.admin-footnote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 3px;color:#7b8e9d;font-size:11px}.admin-footnote .live{width:7px;height:7px;margin:0;background:#0a9c70}.admin-text-btn{margin-left:auto;border:0;background:transparent;color:#087fbd;font-size:11px;font-weight:800;cursor:pointer;padding:5px}
+@media(max-width:900px){.admin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-charts{grid-template-columns:1fr}}@media(max-width:520px){.admin-heading{align-items:flex-start}.admin-heading h2{font-size:19px}.range-switch{width:100%;justify-content:space-between}.range-btn{flex:1;padding:8px 5px}.admin-stat{padding:13px 12px}.admin-chart-card{padding:14px}.status-chart-wrap{gap:12px}.status-donut{width:132px;height:132px}.status-legend{min-width:95px}.admin-text-btn{margin-left:0}.admin-footnote{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.range-btn,.quick-action,.btn{transition:none!important}}
+
 </style>
 </head>
 <body>
 
-<div id="boot" class="boot"><div class="spinner" aria-label="Carregando"></div></div>
+<div id="boot" class="boot" aria-label="Iniciando E-bank">
+  <div class="boot-brand">
+    <div class="boot-symbol"><span class="boot-e">E</span><i></i></div>
+    <div class="boot-word">E-bank<span>ENTERPRISE</span></div>
+    <div class="boot-line"><i></i></div>
+    <p>Inicializando ambiente seguro</p>
+  </div>
+</div>
 
 <!-- ================= LOGIN ================= -->
 <section id="login" class="login" hidden>
   <form id="login-form" class="login-card" novalidate>
     <div class="brand">
       <span class="brand-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M12 2.7c-.3 0-.6.2-.8.4C9.6 5.3 5 11.4 5 15a7 7 0 0 0 14 0c0-3.6-4.6-9.7-6.2-11.9-.2-.2-.5-.4-.8-.4z"/></svg></span>
-      <span>Bomba Santiago</span>
+      <span>E-bank <small class="brand-sub">· Bomba Santiago</small></span>
     </div>
     <h1 class="login-title">Entrar no painel</h1>
     <p class="hint">Acesso restrito à administração.</p>
@@ -509,7 +635,7 @@ painel-bomba-santiago.html
     <div class="side-head">
       <div class="brand light">
         <span class="brand-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M12 2.7c-.3 0-.6.2-.8.4C9.6 5.3 5 11.4 5 15a7 7 0 0 0 14 0c0-3.6-4.6-9.7-6.2-11.9-.2-.2-.5-.4-.8-.4z"/></svg></span>
-        <span>Bomba Santiago</span>
+        <span>E-bank <small class="brand-sub">· Bomba Santiago</small></span>
       </div>
       <button class="icon-btn close-btn" id="close-btn" aria-label="Fechar menu">✕</button>
     </div>
@@ -538,6 +664,7 @@ painel-bomba-santiago.html
       <span class="topo-marca" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="#fff"><path d="M12 2.7c-.3 0-.6.2-.8.4C9.6 5.3 5 11.4 5 15a7 7 0 0 0 14 0c0-3.6-4.6-9.7-6.2-11.9-.2-.2-.5-.4-.8-.4z"/></svg></span>
       <h1 id="page-title">Visão Geral</h1>
       <span class="pill wait esp-pill"><span class="dot"></span><span class="txt">Conectando…</span></span>
+      <button class="sync-btn" id="sync-btn" type="button" title="Atualizar visualização"><span aria-hidden="true">↻</span><span>Sincronizar</span></button>
       <button class="icon-btn bell" id="bell" aria-label="Notificações">🔔<span class="bell-count" id="bell-count" hidden>0</span></button>
     </header>
     <div id="net-banner" class="banner warn slim" hidden>⚠️ Painel sem conexão com o Firebase. Tentando reconectar…</div>
@@ -593,6 +720,36 @@ painel-bomba-santiago.html
             <ul class="list" id="recentes"></ul>
           </div>
         </div>
+
+        <div class="card mt quick-card">
+          <div class="card-head">
+            <div><h2>Acesso rápido</h2><p class="hint">Atalhos para as principais rotinas da operação</p></div>
+            <span class="badge primary">E-bank Operations</span>
+          </div>
+          <div class="quick-actions">
+            <button class="quick-action" type="button" data-go="bomba"><span class="quick-ic">💧</span><span><b>Controle da bomba</b><small>Acionar e acompanhar comandos</small></span><span class="quick-arrow">›</span></button>
+            <button class="quick-action" type="button" data-go="transacoes"><span class="quick-ic">⇄</span><span><b>Consultar transações</b><small>Pagamentos e liberações</small></span><span class="quick-arrow">›</span></button>
+            <button class="quick-action" type="button" data-go="relatorios"><span class="quick-ic">▥</span><span><b>Central de relatórios</b><small>Gerar e exportar resultados</small></span><span class="quick-arrow">›</span></button>
+            <button class="quick-action" type="button" data-go="config"><span class="quick-ic">⚙</span><span><b>Configurar operação</b><small>Valores, tempo e segurança</small></span><span class="quick-arrow">›</span></button>
+          </div>
+        </div>
+
+        <section class="admin-analytics mt" aria-label="Central de inteligência administrativa">
+          <div class="admin-heading"><div><span class="eyebrow">E-BANK · INTELLIGENCE</span><h2>Central administrativa</h2><p class="hint">Indicadores calculados com as transações recebidas pelo painel.</p></div>
+            <div class="range-switch" role="group" aria-label="Período dos gráficos"><button type="button" class="range-btn active" data-admin-range="7" aria-pressed="true">7 dias</button><button type="button" class="range-btn" data-admin-range="30" aria-pressed="false">30 dias</button><button type="button" class="range-btn" data-admin-range="40" aria-pressed="false">40 dias</button></div>
+          </div>
+          <div class="admin-kpis">
+            <article class="admin-stat"><span class="stat-icon">↗</span><span class="stat-label">Receita aprovada</span><strong id="adm-revenue">—</strong><small id="adm-revenue-sub">No período selecionado</small></article>
+            <article class="admin-stat"><span class="stat-icon">⇄</span><span class="stat-label">Transações</span><strong id="adm-count">—</strong><small id="adm-count-sub">Volume processado</small></article>
+            <article class="admin-stat"><span class="stat-icon">✓</span><span class="stat-label">Taxa de liberação</span><strong id="adm-success">—</strong><small id="adm-success-sub">Liberações / transações</small></article>
+            <article class="admin-stat"><span class="stat-icon">◷</span><span class="stat-label">Aguardando decisão</span><strong id="adm-pending">—</strong><small>Requer análise administrativa</small></article>
+          </div>
+          <div class="admin-charts">
+            <article class="admin-chart-card"><div class="admin-chart-head"><div><h3>Desempenho financeiro</h3><p class="hint" id="adm-chart-caption">Receita aprovada por dia</p></div><span class="chart-tag">BRL</span></div><div id="admin-revenue-chart" class="revenue-chart" role="img" aria-label="Gráfico de receita diária"></div></article>
+            <article class="admin-chart-card"><div class="admin-chart-head"><div><h3>Saúde das transações</h3><p class="hint">Distribuição por situação</p></div></div><div class="status-chart-wrap"><div id="admin-status-donut" class="status-donut"><div><strong id="adm-total-status">0</strong><span>registros</span></div></div><div id="admin-status-legend" class="status-legend"></div></div></article>
+          </div>
+          <div class="admin-footnote"><span class="live"></span><span id="adm-updated">Aguardando dados.</span><button type="button" class="admin-text-btn" data-go="relatorios">Abrir relatórios completos →</button></div>
+        </section>
 
         <div class="card mt">
           <div class="card-head">
@@ -1473,6 +1630,42 @@ function renderResumoGeral() {
   }).join('');
 }
 
+let adminRange=7;
+function renderAdminAnalytics(){
+ const now=agoraSec(),start=now-adminRange*86400;
+ const rows=S.tx.filter(t=>{const ts=quandoTx(t);return ts>=start&&ts<=now;});
+ const released=rows.filter(t=>t.status==='liberado');
+ const revenue=released.filter(t=>!isManual(t)).reduce((a,t)=>a+valorTx(t),0);
+ const pending=rows.filter(precisaDecisao).length;
+ const rate=rows.length?released.length/rows.length*100:0;
+ $('#adm-revenue').textContent=mascara(revenue);
+ $('#adm-revenue-sub').textContent=`${released.filter(t=>!isManual(t)).length} pagamentos PIX aprovados`;
+ $('#adm-count').textContent=rows.length.toLocaleString('pt-BR');
+ $('#adm-count-sub').textContent=`${adminRange} dias · base disponível`;
+ $('#adm-success').textContent=rows.length?`${rate.toFixed(1).replace('.',',')}%`:'—';
+ $('#adm-success-sub').textContent=`${released.length} liberações confirmadas`;
+ $('#adm-pending').textContent=pending.toLocaleString('pt-BR');
+ $('#adm-chart-caption').textContent=`Receita PIX aprovada · últimos ${adminRange} dias`;
+ const days=[];for(let i=adminRange-1;i>=0;i--){const ts=now-i*86400,d=new Date(ts*1000);days.push({key:dayKey(ts),label:d.toLocaleDateString('pt-BR',{timeZone:TZ,day:'2-digit',month:'2-digit'}),value:0});}
+ const idx=Object.fromEntries(days.map((d,i)=>[d.key,i]));
+ for(const t of rows){const i=idx[dayKey(quandoTx(t))];if(i!=null&&t.status==='liberado'&&!isManual(t))days[i].value+=valorTx(t);}
+ const max=Math.max(1,...days.map(d=>d.value)),W=640,H=204,L=42,R=12,T=12,B=30,pw=W-L-R,ph=H-T-B;
+ const pts=days.map((d,i)=>({x:L+(days.length===1?pw/2:i/(days.length-1)*pw),y:T+ph-(d.value/max)*ph,v:d.value,label:d.label}));
+ const path=pts.map((p,i)=>`${i?'L':'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+ const area=`${path} L${pts[pts.length-1].x},${T+ph} L${pts[0].x},${T+ph} Z`;
+ const grid=[0,.5,1].map(f=>{const y=T+ph*(1-f),v=max*f;const label=v>=1000?(v/1000).toFixed(1).replace('.',',')+'k':Math.round(v);return `<line class="gridline" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text class="axis-label" x="${L-7}" y="${y+3}" text-anchor="end">${label}</text>`;}).join('');
+ const labels=pts.filter((p,i)=>adminRange===7||i===0||i===pts.length-1||i%(adminRange===30?5:8)===0).map(p=>`<text class="axis-label" x="${p.x}" y="${H-7}" text-anchor="middle">${p.label}</text>`).join('');
+ const dots=pts.map(p=>`<circle class="point" cx="${p.x}" cy="${p.y}" r="3.5"><title>${p.label}: ${brl(p.v)}</title></circle>`).join('');
+ $('#admin-revenue-chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Receita diária no período selecionado">${grid}<defs><linearGradient id="adminArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#087fbd" stop-opacity=".22"/><stop offset="100%" stop-color="#087fbd" stop-opacity="0"/></linearGradient></defs><path class="area-main" d="${area}"/><path class="line-main" d="${path}"/>${dots}${labels}</svg>`;
+ const groups=[{label:'Liberadas',color:'#0a9c70',count:released.length},{label:'Estornadas',color:'#e49a20',count:rows.filter(t=>t.status==='estornado').length},{label:'Pendentes',color:'#087fbd',count:rows.filter(precisaDecisao).length},{label:'Outras',color:'#9aaab7',count:rows.filter(t=>t.status!=='liberado'&&t.status!=='estornado'&&!precisaDecisao(t)).length}];
+ const total=groups.reduce((a,g)=>a+g.count,0);let cursor=0;const stops=groups.map(g=>{const a=total?cursor/total*100:0;cursor+=g.count;return `${g.color} ${a}% ${total?cursor/total*100:0}%`;}).join(',');
+ $('#admin-status-donut').style.background=`conic-gradient(${total?stops:'#e9eff4 0 100%'})`;
+ $('#adm-total-status').textContent=total.toLocaleString('pt-BR');
+ $('#admin-status-legend').innerHTML=groups.map(g=>`<div class="status-legend-item"><i style="background:${g.color}"></i><span>${g.label}</span><b>${g.count}</b></div>`).join('');
+ $('#adm-updated').textContent=S.ok['transações']?'Indicadores atualizados com o último sincronismo do Firebase.':'Aguardando dados de transações do Firebase.';
+  renderAdminAnalytics();
+}
+
 function renderBadges() {
   const pend = S.tx.filter(precisaDecisao).length;
   for (const b of [$('#nb-estornos'), $('#tb-estornos')]) {
@@ -2153,7 +2346,7 @@ function go(page) {
   $$('.page').forEach(p => { p.hidden = p.id !== 'p-' + page; });
   $$('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === page));
   $('#page-title').textContent = PAGES[page];
-  document.title = `${PAGES[page]} · Bomba Santiago`;
+  document.title = `${PAGES[page]} · E-bank`;
   if (location.hash.slice(1) !== page) history.replaceState(null, '', '#' + page);
   const nasAbas = ['geral', 'transacoes', 'estornos', 'relatorios'];
   $$('.tab[data-page]').forEach(t => t.classList.toggle('active', t.dataset.page === page));
@@ -2201,6 +2394,7 @@ $('#close-btn').addEventListener('click', fecharMenu);
 $('#overlay').addEventListener('click', fecharMenu);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { fecharMenu(); fecharNotif(); fecharSheet(); } });
 $$('.nav-item').forEach(b => b.addEventListener('click', () => go(b.dataset.page)));
+$$('[data-admin-range]').forEach(b=>b.addEventListener('click',()=>{adminRange=Number(b.dataset.adminRange)||7;$$('[data-admin-range]').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',active?'true':'false');});renderAdminAnalytics();}));
 $$('.tab[data-page]').forEach(b => b.addEventListener('click', () => go(b.dataset.page)));
 $$('.sheet-item[data-page]').forEach(b => b.addEventListener('click', () => go(b.dataset.page)));
 $('#tab-mais').addEventListener('click', () => { $('#sheet').hidden ? abrirSheet() : fecharSheet(); });
@@ -2220,6 +2414,17 @@ document.addEventListener('click', e => {
   const log = e.target.closest('.log');
   if (log) { log.classList.toggle('open'); return; }
   if (!e.target.closest('#np') && !e.target.closest('#bell')) fecharNotif();
+});
+
+// Sincronização visual segura: atualiza os componentes com o último estado recebido do Firebase.
+$('#sync-btn').addEventListener('click', () => {
+  const b = $('#sync-btn');
+  b.disabled = true;
+  b.querySelector('span').textContent = '↻';
+  renderTudo();
+  tick();
+  toast('Painel atualizado com os últimos dados recebidos.', 'success');
+  setTimeout(() => { b.disabled = false; }, 650);
 });
 
 // Notificações
@@ -2471,7 +2676,12 @@ $('#ota-cancel').addEventListener('click', async () => {
 });
 
 // ================= SESSÃO =================
-auth.onAuthStateChanged(user => {
+let introConcluida = false;
+auth.onAuthStateChanged(async user => {
+  if (!introConcluida) {
+    await espera(1550);
+    introConcluida = true;
+  }
   $('#boot').hidden = true;
   if (user) {
     $('#login').hidden = true;
